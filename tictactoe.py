@@ -85,16 +85,10 @@ class TicTacToe:
             self.make_move(move)
             action_dict[move] = self.game_value()
             self.undo_move()
+            if action_dict[move] == -1:  # early stopping
+                break
 
-        move_list = []
-        for k, v in action_dict.items():
-            if v == -1:
-                move_list.append(k)
-
-        if len(move_list) > 0:
-            return random.choice(move_list)
-        else:
-            return min(action_dict, key=action_dict.get)
+        return min(action_dict, key=action_dict.get)
 
 if __name__ == "__main__":
     game = TicTacToe()
