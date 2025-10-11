@@ -54,12 +54,22 @@ class TicTacToe:
 
     def is_over_and_get_score(self) -> Tuple[bool, Optional[int]]:
         # the score is flipped
-        if all(x != ' ' for x in self.board):
-            return True, 0
-        elif self.is_winner(self.turn):
+        if self.is_winner(self.turn):
             return True, -1
         elif self.is_winner('X' if self.turn == 'O' else 'O'):
             return True, 1
+        elif all(x != ' ' for x in self.board):
+            return True, 0
+        else:
+            return False, 0
+        
+    def is_over_and_get_score_sided(self, player_side: str):
+        if self.is_winner(player_side):
+            return True, 1
+        elif self.is_winner('X' if player_side == 'O' else 'O'):
+            return True, -1
+        elif all(x != ' ' for x in self.board):
+            return True, 0
         else:
             return False, 0
 
